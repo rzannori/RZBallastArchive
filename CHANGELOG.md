@@ -2,6 +2,9 @@
 
 Le versioni corrispondono a `VERSION` in `sw.js`. La cronologia dettagliata dello sviluppo precedente a questo repository è conservata altrove; qui è riassunta.
 
+## Test dei calcoli — 2026-11-26 (l'app non cambia: resta v23)
+- Nuovi test automatici `tests/calcoli.spec.js`: ΔCdG (numeri fatti a mano, configurazioni di fabbrica del Pike), soglie ✔ / ~ / ✘, regole della generazione delle configurazioni su 41 modelli e confronto con un riferimento salvato (`tests/fixtures/regen-riferimento.json`). Avvisano se una modifica futura cambia i calcoli senza volerlo.
+
 ## v23 — 2026-11-16 · Google Drive (cartella «RZ Dati»)
 - Nuovo riquadro **Google Drive** in Archivio → Dati: «Collega Google Drive», «Sincronizza ora», «Scollega». I modelli si allineano con la cartella **«RZ Dati»** del Drive dedicato al modellismo, condivisa con RZ Hub e le altre app RZ (formato descritto in `rz-hub/docs/rz-dati-formato.md`).
 - `RZ Dati/modelli.json` (schema 2) senza immagini; le foto in `RZ Dati/immagini/<id>.jpg`. Vince la versione più recente di ogni modello (`updatedAt`); un modello eliminato lascia una traccia (`deleted`) e sparisce anche dagli altri dispositivi.
