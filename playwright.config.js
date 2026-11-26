@@ -13,6 +13,7 @@ module.exports = defineConfig({
     baseURL: `http://localhost:${PORT}/RZBallastArchive/`,
     acceptDownloads: true,
     serviceWorkers: 'allow',
+    reducedMotion: 'reduce',   // animazioni spente nei test generali (come «riduci movimento»); tests/v25.spec.js le riaccende
     launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {},
   },
   webServer: {

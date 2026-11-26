@@ -2,6 +2,13 @@
 
 Le versioni corrispondono a `VERSION` in `sw.js`. La cronologia dettagliata dello sviluppo precedente a questo repository è conservata altrove; qui è riassunta.
 
+## v25 — 2026-11-26 · Pulsanti «strumento di bordo» e info dinamiche
+- **Pulsanti in metallo 3D** come in RZ Flight Dashboard (v1.47): ombra sotto, si abbassano al tocco; **spia** accesa (nel colore principale) sulle azioni principali, rossa su «Ripristina tutto», spenta sugli altri. Pulsanti −/+ del vento e «?» tondi in metallo; schermata iniziale (Avvio e tendina) e finestre con lo stesso stile.
+- **Vento / Carico alare** come le schede: quella attiva è incassata e illuminata.
+- **Info dinamiche** (come RZ Flight Dashboard v1.50): all'ingresso in una pagina i riquadri entrano a cascata; ΔCdG, peso totale, ballast e carico alare salgono fino al valore, e quando cambia il vento scorrono dal valore precedente al nuovo. Il riquadro «Modello in uso» si solleva al passaggio del mouse.
+- **Setup → Colori**: casella «Animazioni (numeri e schede)»; le animazioni si spengono anche con «riduci movimento» del sistema. I valori finali sono sempre esatti.
+- Test: `tests/v25.spec.js` (valori finali esatti con le animazioni, cascata, casella in Setup, «riduci movimento», pulsanti con spia); nei test generali le animazioni sono spente (`reducedMotion: 'reduce'`).
+
 ## v24 — 2026-11-26 · Carico alare, vento per riga, passi regolari, logo
 - **Scelta per carico alare**: nella pagina del vento, in alto, «Vento» oppure «Carico alare». Con «Carico alare» si sceglie il carico alare voluto (g/dm², con − + e il cursore) e l'app prende la configurazione più vicina; sotto si vedono il carico alare scelto e il vento della configurazione. La scelta resta anche riaprendo l'app.
 - **Tabella delle configurazioni (Setup)**: nuova colonna **g/dm²** (carico alare) e **«Vento da» modificabile riga per riga**. Una riga con più ballast non parte mai da un vento più basso (le altre si adeguano); il bottone «Distribuisci il vento da 0 a 10 m/s» torna ai valori automatici. Il vento scritto a mano (campo `windMan`) passa nei backup, nelle tabelle Excel (anche se cambiato in Excel), nel Drive e in RZ Hub (firmware V14.2).

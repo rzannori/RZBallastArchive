@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-K76A75A4VajD7lUVD5nTcmy/g4p8VYOquaOigWogQ3s=' 'sha256-jPkkWSsNSS4zUfje+AgjDzKmqYn5Oy4DmgwIFvvvcNQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5A4PuZq5A60YIxe6SGVZgaVeEABBptYJH3KG739TFmc=' 'sha256-jPkkWSsNSS4zUfje+AgjDzKmqYn5Oy4DmgwIFvvvcNQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RZ Ballast Archive</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -160,6 +160,35 @@ button.act.dfill{background:#dc3f3f;color:#fff;border:0}
 .sw.on{border-color:var(--ink)}
 .sw.bgsw{width:auto;border-radius:12px;padding:0 14px;font-size:14px;font-weight:600;border:2.5px solid var(--line)}
 .sw.bgsw.on{border-color:var(--acc)}
+
+/* ---- stile «strumento di bordo» (come RZ Flight Dashboard v1.47): pulsanti in metallo con spia, schede incassate ---- */
+:root{--metal:linear-gradient(#5d7390,#2c3d52 48%,#1f2e40 52%,#33465c);--metal-sh:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 3px rgba(0,0,0,.5),0 4px 0 #0a1420,0 8px 12px rgba(0,0,0,.35);--metal-dn:inset 0 2px 5px rgba(0,0,0,.6),0 1px 0 #0a1420,0 3px 6px rgba(0,0,0,.35)}
+button.act,button.sm,#splash .wb,#splash .wb.sec,.wind button,#cf_btn button.act,#savem button.act,#hc{position:relative;background:var(--metal);color:#e9f4ff;border:1px solid #0a1420;font-weight:800;text-shadow:0 -1px 0 rgba(0,0,0,.6);box-shadow:var(--metal-sh);transition:transform .08s,box-shadow .08s,filter .12s;backdrop-filter:none}
+button.act{margin-top:12px}
+button.act:active,button.sm:active,#splash .wb:active,.wind button:active,#hc:active{transform:translateY(3px);box-shadow:var(--metal-dn)}
+button.act:disabled,button.sm:disabled{opacity:.45;transform:none}
+/* spia: accesa sui pulsanti principali (colore principale), spenta sugli altri */
+button.act::before,#splash .wb::before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#173a26;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+button.act.pri::before,#splash #w_go::before,#hc::before{background:var(--acc);box-shadow:0 0 8px 2px color-mix(in srgb,var(--acc) 85%,transparent),inset 0 1px 1px rgba(255,255,255,.8)}
+#hc::before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%}
+#splash .wb{padding-left:32px}
+button.act.danger{color:#ff8080}
+button.act.danger::before{background:#dc3f3f;box-shadow:0 0 8px 2px rgba(220,63,63,.8),inset 0 1px 1px rgba(255,255,255,.7)}
+button.act.dfill{background:linear-gradient(#e2706b,#b83a35 48%,#9e2b27 52%,#c0443f);color:#fff}
+button.sm.danger{color:#ff8080}
+.wind button{background:radial-gradient(circle at 35% 25%,#8ea4bd,#2c3d52 60%,#1b2a3b);box-shadow:0 4px 0 #0a1420,0 8px 12px rgba(0,0,0,.35)}
+.q{background:radial-gradient(circle at 35% 25%,#8ea4bd,#2c3d52 60%,#1b2a3b);color:#fff;border:1px solid #0a1420;opacity:1;box-shadow:0 2px 0 #0a1420,0 3px 6px rgba(0,0,0,.3)}
+#splash .q{background:radial-gradient(circle at 35% 25%,#8ea4bd,#2c3d52 60%,#1b2a3b);border-color:#0a1420}
+/* scelta Vento / Carico alare come le schede: quella attiva è incassata e illuminata */
+.selmode button{background:var(--metal);color:#e9f4ff;border:1px solid #0a1420;font-weight:800;text-shadow:0 -1px 0 rgba(0,0,0,.6);box-shadow:var(--metal-sh);margin-bottom:4px;transition:transform .08s}
+.selmode button.on{background:linear-gradient(#1c3a5c,#0c2238);color:color-mix(in srgb,var(--acc) 70%,#fff);text-shadow:0 0 8px color-mix(in srgb,var(--acc) 90%,transparent);box-shadow:inset 0 3px 8px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.2);transform:translateY(3px)}
+@media(hover:hover){button.act:hover,button.sm:hover,#splash .wb:hover,.wind button:hover,.selmode button:hover{filter:brightness(1.12)}}
+/* ---- info dinamiche (come RZ Flight Dashboard v1.50) ---- */
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.page.enter>.card,.page.enter>#edit>.card{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+.mtop,.mcard{transition:transform .18s,box-shadow .18s}
+@media(hover:hover){.mtop:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.25)}}
+@media(prefers-reduced-motion:reduce){.page.enter>.card,.page.enter>#edit>.card{animation:none}button.act,button.sm,#splash .wb,.wind button,.selmode button{transition:none}}
 </style>
 </head>
 <body>
@@ -213,6 +242,7 @@ button.act.dfill{background:#dc3f3f;color:#fff;border:0}
     <div class="muted">Sfondo</div><div id="swbg" style="margin:6px 0 10px"></div>
     <div class="muted">Colore principale</div><div id="swacc" style="margin:6px 0 10px"></div>
     <div class="muted">Colore barra</div><div id="swbar" style="margin:6px 0 4px"></div>
+    <label class="chk"><input type="checkbox" id="animOn"> Animazioni (numeri e schede)</label>
     <button class="act" id="thres">Ripristina colori</button>
   </div>
   <div class="card">
@@ -299,7 +329,7 @@ const $=id=>document.getElementById(id);
 /* ---------- lingue: IT (base), EN, FR ---------- */
 let LANG='it';try{const l=localStorage.getItem('ballastLang');if(l==='en'||l==='fr'||l==='it')LANG=l}catch(e){}
 const DICT={en:{
-'Selezione':'Selection','Setup':'Setup','Scegli il modello':'Choose the model','Tocca un modello per usarlo.':'Tap a model to use it.','cambia ▾':'change ▾','Modello in uso':'Model in use','Avvio':'Start','⚙️ Setup':'⚙️ Setup','Modelli':'Models','Vento':'Wind',
+'Selezione':'Selection','Setup':'Setup',"Animazioni (numeri e schede)":"Animations (numbers and cards)",'Scegli il modello':'Choose the model','Tocca un modello per usarlo.':'Tap a model to use it.','cambia ▾':'change ▾','Modello in uso':'Model in use','Avvio':'Start','⚙️ Setup':'⚙️ Setup','Modelli':'Models','Vento':'Wind',
 'Solo configurazioni bilanciate (≤ tolleranza)':'Balanced configurations only (≤ tolerance)',
 'Risultato':'Result','Variazione baricentro':'CG shift','Peso totale modello':'Total model weight','Ballast totale (2 ali)':'Total ballast (2 wings)','Carico alare':'Wing loading','Ballast per ala':'Ballast per wing',
 'Dettaglio pesi ▸':'Weight details ▸','◂ Indietro':'◂ Back','⌂ Home':'⌂ Home','Configurazione':'Configuration','Variazione baricentro (ΔCdG)':'CG shift (ΔCG)','Distribuzione pesi':'Weight distribution','⛶ Schermo intero':'⛶ Full screen',
@@ -326,7 +356,7 @@ const DICT={en:{
 'Immagine troppo grande per la memoria del telefono.':'Image too large for the phone memory.','Troppe combinazioni: riduci i pesi per ala.':'Too many combinations: reduce the slugs per wing.','Fatto:':'Done:','configurazioni.':'configurations.',
 'Chiaro':'Light','Sabbia':'Sand','Scuro':'Dark','Nero':'Black','▶ Ultimo modello:':'▶ Last model:','◂ Chiudi guida':'◂ Close guide'},
 fr:{
-'Selezione':'Sélection','Setup':'Réglages','Scegli il modello':'Choisir le modèle','Tocca un modello per usarlo.':'Touchez un modèle pour l\'utiliser.','cambia ▾':'changer ▾','Modello in uso':'Modèle utilisé','Avvio':'Démarrer','⚙️ Setup':'⚙️ Réglages','Modelli':'Modèles','Vento':'Vent',
+'Selezione':'Sélection','Setup':'Réglages',"Animazioni (numeri e schede)":"Animations (chiffres et cartes)",'Scegli il modello':'Choisir le modèle','Tocca un modello per usarlo.':'Touchez un modèle pour l\'utiliser.','cambia ▾':'changer ▾','Modello in uso':'Modèle utilisé','Avvio':'Démarrer','⚙️ Setup':'⚙️ Réglages','Modelli':'Modèles','Vento':'Vent',
 'Solo configurazioni bilanciate (≤ tolleranza)':'Configurations équilibrées seulement (≤ tolérance)',
 'Risultato':'Résultat','Variazione baricentro':'Variation du CG','Peso totale modello':'Poids total du modèle','Ballast totale (2 ali)':'Lest total (2 ailes)','Carico alare':'Charge alaire','Ballast per ala':'Lest par aile',
 'Dettaglio pesi ▸':'Détail des poids ▸','◂ Indietro':'◂ Retour','⌂ Home':'⌂ Accueil','Configurazione':'Configuration','Variazione baricentro (ΔCdG)':'Variation du CG (ΔCG)','Distribuzione pesi':'Répartition des poids','⛶ Schermo intero':'⛶ Plein écran',
@@ -363,7 +393,7 @@ const HELP_EN={
  d_conf:['Configuration',"Summary of the chosen configuration with the CG shift (ΔCG) highlighted, its direction and status, plus wind, total ballast and model weight."],
  d_plan:['Weight distribution',"Top view of the model with the slugs to fit in each half-wing (both half-wings are the same). Front weights above the wing, rear weights below; the total weight for both wings at the top. Slugs slide into the bays with an animation; dashed boxes are free spots. «Full screen» enlarges the drawing, rotated."],
  s_table:['Configuration table',"List of the active model's configurations with increasing ballast: wind at which each starts, slugs per wing (count and type initial), total weight and ΔCG. Slugs, weights, wing loading (g/dm²) and ΔCG are calculated from the model data: to change them, edit the model sheet. «Wind from» can be changed row by row (rows with more ballast never start at a lower wind); «Spread the wind from 0 to 10 m/s» goes back to the automatic values. The highlighted row is the current one."],
- s_colors:['App colors',"Choose the background (light, sand, dark, black), the main color (buttons, titles, highlights) and the top bar color. Choices are saved on this phone."],
+ s_colors:['App colors',"Choose the background (light, sand, dark, black), the main color (buttons, titles, highlights) and the top bar color. With «Animations» the cards slide in and the numbers count up to their value; they also turn off with the phone's «reduce motion». Choices are saved on this phone."],
  s_lang:['Language',"Choose the app language: Italian, English or French. It is saved on this phone."],
  s_xls:["Excel tables", "«Export tables» creates an Excel file (.xlsx) with one sheet per model: model data, slugs, formulas and every configuration with ballast, total weight, wing loading and ΔCG calculated by live formulas (change a value in the sheet and it recalculates). It opens in Excel, Numbers or Google Sheets. «Import tables» reads such a file, even after editing: for each sheet it takes data, slugs and configurations and updates the matching model (or creates a new one); image and calibration stay as in the app. To be safe, only change values and do not move rows or columns. The full backup is still in Models → Data."],
  s_guide:['Guide',"Opens the user guide or takes you back to the welcome screen where you choose the model."],
@@ -395,7 +425,7 @@ const HELP_FR={
  d_conf:['Configuration',"Résumé de la configuration choisie avec la variation du CG (ΔCG) mise en évidence, son sens et son état, plus le vent, le lest total et le poids du modèle."],
  d_plan:['Répartition des poids',"Vue de dessus du modèle avec les masselottes à monter dans chaque demi-aile (les deux sont identiques). Les poids avant au-dessus de l'aile, les poids arrière en dessous ; en haut le total des poids pour les deux ailes. Les masselottes glissent dans les logements avec une animation ; les cadres en pointillés sont les places libres. « Plein écran » agrandit le dessin en le tournant."],
  s_table:['Tableau des configurations',"Liste des configurations du modèle actif avec lest croissant : vent de déclenchement, masselottes par aile (nombre et initiale du type), poids total et ΔCG. Masselottes, poids, charge alaire (g/dm²) et ΔCG sont calculés à partir des données du modèle : pour les changer, modifiez la fiche du modèle. Le « Vent à partir de » se modifie ligne par ligne (une ligne avec plus de lest ne démarre jamais à un vent plus faible) ; « Répartir le vent de 0 à 10 m/s » revient aux valeurs automatiques. La ligne en surbrillance est la configuration actuelle."],
- s_colors:["Couleurs de l'app","Choisissez le fond (clair, sable, sombre, noir), la couleur principale (boutons, titres, surbrillances) et la couleur de la barre du haut. Les choix sont enregistrés sur ce téléphone."],
+ s_colors:["Couleurs de l'app","Choisissez le fond (clair, sable, sombre, noir), la couleur principale (boutons, titres, surbrillances) et la couleur de la barre du haut. Avec « Animations » les cartes entrent en cascade et les chiffres défilent jusqu'à leur valeur ; elles s'arrêtent aussi avec « réduire les animations » du téléphone. Les choix sont enregistrés sur ce téléphone."],
  s_lang:['Langue',"Choisissez la langue de l'app : italien, anglais ou français. Le choix est enregistré sur ce téléphone."],
  s_xls:["Tableaux Excel", "« Exporter les tableaux » crée un fichier Excel (.xlsx) avec une feuille par modèle : données du modèle, masselottes, formules et toutes les configurations avec lest, poids total, charge alaire et ΔCG calculés par des formules (modifiez une valeur et tout se recalcule). Il s'ouvre avec Excel, Numbers ou Google Sheets. « Importer les tableaux » lit un tel fichier, même modifié : pour chaque feuille il reprend données, masselottes et configurations et met à jour le modèle correspondant (ou en crée un) ; image et calibration restent celles de l'app. Pour éviter les erreurs, modifiez seulement les valeurs sans déplacer lignes ou colonnes. La sauvegarde complète reste dans Modèles → Données."],
  s_guide:['Guide',"Ouvre le guide d'utilisation ou vous ramène à l'écran d'accueil pour choisir le modèle."],
@@ -564,11 +594,11 @@ function render(){
   $('onlybal').checked=m.onlybal;
   updateLabels(c,r);updatePlan(c);
   $('dsum').innerHTML=tr('Vento')+' <b>'+wind+' m/s</b> · '+tr('ballast')+' <b>'+f(r.tot,0)+' g</b> · '+tr('peso')+' <b>'+f(r.W,0)+' g</b>';
-  $('wt').textContent=f(r.W,0)+' g';$('bt').textContent=f(r.tot,0)+' g';$('bw').textContent=f(r.wing,0)+' g';$('wl').textContent=f(r.wl)+' g/dm²';
+  const NS=()=>'',SG=x=>x>0.004?'+':'';setNum($('wt'),r.W,0,NS,' g',numFrom0);setNum($('bt'),r.tot,0,NS,' g',numFrom0);setNum($('bw'),r.wing,0,NS,' g',numFrom0);setNum($('wl'),r.wl,1,NS,' g/dm²',numFrom0);
   const [s,cl]=stat(r.cg);
-  $('cg').textContent=(r.cg>0?'+':'')+f(r.cg,2)+' mm';
+  setNum($('cg'),r.cg,2,SG,' mm',numFrom0);
   const e=$('cgs');e.textContent=s;e.className='st '+cl;$('cgbox').className='cgbox '+cl;
-  $('dcg').textContent=(r.cg>0?'+':'')+f(r.cg,2)+' mm';$('dcgs').textContent=s;$('dcgs').className='st '+cl;$('dcgbox').className='cgbox '+cl;
+  setNum($('dcg'),r.cg,2,SG,' mm',numFrom0);$('dcgs').textContent=s;$('dcgs').className='st '+cl;$('dcgbox').className='cgbox '+cl;
   const dir=Math.abs(r.cg)<0.005?tr('Baricentro invariato.'):r.cg>0?tr('Baricentro spostato AVANTI (verso il B.A.).'):tr('Baricentro spostato INDIETRO (verso il B.F.).');
   $('cgd').textContent=dir;$('dcgd').textContent=dir;
   const lim=m.lim*m.area;
@@ -699,8 +729,26 @@ function replayPlan(){
 
 /* ---------- navigazione ---------- */
 let slideDir=null; // 'l' o 'r' quando si cambia pagina scorrendo col dito
+/* ---------- info dinamiche: disattivabili in Setup o con «riduci movimento» del sistema ---------- */
+function animOn(){try{if(localStorage.getItem('ballastAnim')==='0')return false}catch(e){}return !(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)}
+const easeOut=u=>1-Math.pow(1-u,3);
+/* scrive un numero in un elemento facendolo scorrere dal valore mostrato prima (o da 0) al nuovo */
+function setNum(el,v,dec,pre,suf,from0){
+  const txt=pre(v)+f(v,dec)+suf;
+  if(el._tw)cancelAnimationFrame(el._tw);
+  const start=from0?0:(el._v===undefined?0:el._v);el._v=v;
+  if(!animOn()||Math.abs(start-v)<Math.pow(10,-dec)/2||!el.isConnected||!el.offsetParent){el.textContent=txt;return}
+  const ms=from0?900:450,t0=performance.now();
+  const step=now=>{const u=Math.min(1,(now-t0)/ms),x=start+(v-start)*easeOut(u);el.textContent=pre(x)+f(x,dec)+suf;if(u<1)el._tw=requestAnimationFrame(step);else{el.textContent=txt;el._tw=0}};
+  el._tw=requestAnimationFrame(step)}
+let numFrom0=false;
+/* all'ingresso in una pagina i riquadri entrano a cascata e i numeri salgono da zero */
+function playEnter(id){const pg=$(id);if(!pg||!animOn())return;
+  [...pg.querySelectorAll(':scope>.card,:scope>#edit>.card')].forEach((c,i)=>c.style.setProperty('--i',i));
+  pg.classList.remove('enter');void pg.offsetWidth;pg.classList.add('enter');setTimeout(()=>pg.classList.remove('enter'),1500);
+  if(id==='p1'||id==='p4'){numFrom0=true;render();numFrom0=false}}
 const showPage=id=>{document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));window.scrollTo(0,0);
-  const el=$(id);el.classList.remove('in-l','in-r');if(slideDir){void el.offsetWidth;el.classList.add('in-'+slideDir)}slideDir=null};
+  const el=$(id);el.classList.remove('in-l','in-r');if(slideDir){void el.offsetWidth;el.classList.add('in-'+slideDir)}slideDir=null;playEnter(id)};
 /* niente schede: Setup e Archivio modelli si aprono solo dalla schermata iniziale */
 const setNav=()=>{};
 const setWind=v=>{wind=Math.min(10,Math.max(0,Math.round(v*2)/2));off=0;render()};
@@ -1187,6 +1235,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.bg){TH.bg=b.dataset.bg;applyTheme()}else if(b.dataset.acc){TH.acc=b.dataset.acc;applyTheme()}else if(b.dataset.bar){TH.bar=b.dataset.bar;applyTheme()}
   else if(b.classList.contains('q')){showHelp(b.dataset.h)}});
 $('thres').onclick=()=>{TH=Object.assign({},TH0);applyTheme()};
+$('animOn').checked=animOn();$('animOn').onchange=e=>{try{localStorage.setItem('ballastAnim',e.target.checked?'1':'0')}catch(x){}};
 const HELP_IT={
  w_home:['Schermata iniziale',"Tocca «Avvio» per aprire il menu. La prima voce, con il nome del modello, apre direttamente il modello che hai usato per ultimo. «Archivio modelli» mostra tutte le schede dei tuoi modelli. «Modello demo» apre un modello di esempio per provare l'app. «Guida all'uso» spiega come funziona tutto. «Setup» apre colori, lingua e tabella delle configurazioni. La freccia ‹ con il logo dell'app in alto, nelle altre pagine, ti riporta qui."],
  wind:['Vento',"Imposta il vento previsto da 0 a 10 m/s (sotto, il valore in km/h) con il cursore o i tasti − e +. L'app sceglie la configurazione di ballast associata a quel vento. «Solo configurazioni bilanciate» nasconde quelle che spostano troppo il baricentro. Con «Carico alare» in alto scegli invece il carico alare che vuoi (g/dm²): l'app prende la configurazione più vicina."],
@@ -1194,7 +1243,7 @@ const HELP_IT={
  d_conf:['Configurazione',"Riepilogo della configurazione scelta con in evidenza la variazione del baricentro (ΔCdG), il suo verso e lo stato, più vento, ballast totale e peso del modello."],
  d_plan:['Distribuzione pesi',"Pianta del modello con i pesi da inserire in ogni semiala (le due semiali sono uguali). Sopra l'ala i pesi anteriori, sotto quelli posteriori; in alto il totale dei pesi per le due ali. I pesi entrano animati dai lati della fusoliera nei vani; i riquadri tratteggiati sono i posti liberi. «Schermo intero» ingrandisce il disegno ruotandolo."],
  s_table:['Tabella configurazioni',"Elenco delle configurazioni del modello in uso, con ballast crescente: vento da cui scatta, pesi per ala (numero e iniziale del tipo), peso totale e ΔCdG. Pesi, peso, carico alare (g/dm²) e ΔCdG si calcolano dai dati del modello: per cambiarli modifica la scheda del modello. Il «Vento da» si può cambiare riga per riga (una riga con più ballast non parte mai da un vento più basso); «Distribuisci il vento da 0 a 10 m/s» torna ai valori automatici. La riga evidenziata è quella scelta ora."],
- s_colors:['Colori dell\'app',"Scegli lo sfondo (chiaro, sabbia, scuro, nero), il colore principale (pulsanti, titoli, evidenziazioni) e il colore della barra in alto. Le scelte restano salvate su questo telefono."],
+ s_colors:['Colori dell\'app',"Scegli lo sfondo (chiaro, sabbia, scuro, nero), il colore principale (pulsanti, titoli, evidenziazioni) e il colore della barra in alto. Con «Animazioni» i riquadri entrano a cascata e i numeri scorrono fino al valore; si spengono anche con «riduci movimento» del telefono. Le scelte restano salvate su questo telefono."],
  s_lang:['Lingua',"Scegli la lingua dell'app: italiano, inglese o francese. La scelta resta salvata su questo telefono."],
  s_xls:["Tabelle Excel", "«Esporta tabelle» crea un file Excel (.xlsx) con un foglio per ogni modello: dati del modello, pesi, formule e tutte le configurazioni con ballast, peso totale, carico alare e ΔCdG calcolati da formule vive (se cambi un valore nel foglio, si ricalcola). Si apre con Excel, Numbers o Fogli Google. «Importa tabelle» legge un file così, anche modificato: per ogni foglio prende dati, pesi e configurazioni e aggiorna il modello corrispondente (o ne crea uno nuovo); immagine e calibrazione restano quelle dell'app. Per non sbagliare, modifica solo i valori e non spostare righe o colonne. Il backup completo resta in Modelli → Dati."],
  s_guide:['Guida',"Apre la guida all'uso o ti riporta alla schermata iniziale con la scelta del modello."],
