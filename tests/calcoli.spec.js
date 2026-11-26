@@ -142,3 +142,24 @@ test('regen: stesso risultato del riferimento salvato (Pike + 40 modelli di prov
   expect(ora.length).toBe(rif.length);
   ora.forEach((r, i) => expect(r, (i ? 'modello di prova ' + (i - 1) : 'Pike')).toEqual(rif[i]));
 });
+
+// ---------- v24: passi di ballast regolari ----------
+// Nessun «salto evitabile»: tra due configurazioni distanti più di 1,5 passi non deve esserci una combinazione
+// candidata in mezzo (salvo che le configurazioni siano già 19). Passo = ballast massimo / 18.
+test('regen: nessun salto evitabile tra due configurazioni', async () => {
+  for (const [k, m] of [PIKE, ...modelliProva(40)].entries()) {
+    const { cfg } = await genera(m);
+    if (cfg.length >= 19 || cfg.length < 2) continue;
+    const peso = c => c.reduce((a, n, i) => a + n * m.types[i].w, 0);
+    // candidate come nell'app: bilanciate (|ΔCdG| < t1), oppure accettabili se le bilanciate sono meno di 6
+    const tutte = []; const c = new Array(m.types.length).fill(0);
+    (function rec(i) { if (i === m.types.length) { let b = 0, mo = 0; c.forEach((n, j) => { b += n * m.types[j].w; mo += n * m.types[j].w * m.types[j].d; });
+      tutte.push({ b, cg: 2 * mo / (m.rtf + 2 * b) }); return; } for (let x = 0; x <= m.types[i].n; x++) { c[i] = x; rec(i + 1); } })(0);
+    let cand = tutte.filter(r => Math.abs(r.cg) < m.t1); if (cand.length < 6) cand = tutte.filter(r => Math.abs(r.cg) < m.t2);
+    if (cand.length < 3) continue;
+    const step = Math.max(...cand.map(r => r.b)) / 18;
+    const b = cfg.map(peso);
+    for (let i = 1; i < b.length; i++) if (b[i] - b[i - 1] > 1.5 * step)
+      expect(cand.some(r => r.b > b[i - 1] + 0.5 * step && r.b < b[i] - 0.5 * step), `modello ${k}: salto da ${b[i - 1].toFixed(0)} a ${b[i].toFixed(0)} g`).toBe(false);
+  }
+});

@@ -2,6 +2,13 @@
 
 Le versioni corrispondono a `VERSION` in `sw.js`. La cronologia dettagliata dello sviluppo precedente a questo repository è conservata altrove; qui è riassunta.
 
+## v24 — 2026-11-26 · Carico alare, vento per riga, passi regolari, logo
+- **Scelta per carico alare**: nella pagina del vento, in alto, «Vento» oppure «Carico alare». Con «Carico alare» si sceglie il carico alare voluto (g/dm², con − + e il cursore) e l'app prende la configurazione più vicina; sotto si vedono il carico alare scelto e il vento della configurazione. La scelta resta anche riaprendo l'app.
+- **Tabella delle configurazioni (Setup)**: nuova colonna **g/dm²** (carico alare) e **«Vento da» modificabile riga per riga**. Una riga con più ballast non parte mai da un vento più basso (le altre si adeguano); il bottone «Distribuisci il vento da 0 a 10 m/s» torna ai valori automatici. Il vento scritto a mano (campo `windMan`) passa nei backup, nelle tabelle Excel (anche se cambiato in Excel), nel Drive e in RZ Hub (firmware V14.2).
+- **Passi di ballast più regolari**: le configurazioni generate non saltano più quelle leggere (prima da 0 g si poteva passare a 120 g saltando 60 g) e non ce ne sono più due quasi uguali. Su 300 modelli di prova i salti evitabili scendono da 139 a 8 (solo quando le configurazioni sono già 19). RZ Hub usa la stessa regola (verificato su 2005 modelli: uguali).
+- **Barra in alto**: logo RZ (nel colore principale) al posto dell'esagono; il titolo diventa «Ballast Archive».
+- Test: `tests/v24.spec.js` (logo, scelta per carico alare, vento per riga, backup), regola «nessun salto evitabile» e riferimento delle configurazioni aggiornato.
+
 ## Test dei calcoli — 2026-11-26 (l'app non cambia: resta v23)
 - Nuovi test automatici `tests/calcoli.spec.js`: ΔCdG (numeri fatti a mano, configurazioni di fabbrica del Pike), soglie ✔ / ~ / ✘, regole della generazione delle configurazioni su 41 modelli e confronto con un riferimento salvato (`tests/fixtures/regen-riferimento.json`). Avvisano se una modifica futura cambia i calcoli senza volerlo.
 
